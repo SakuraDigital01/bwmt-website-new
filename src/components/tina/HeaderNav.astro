@@ -1,0 +1,213 @@
+---
+
+---
+
+<header class="container">
+    <div class="headerNav">
+        <div class="headerLogo">
+                <img src="../images/Logo-top-nav-placeholder.jpg" alt="logo image">
+            </div>
+        <div class="navItems" id="navItems">
+            <nav class="headerLinks">
+                <ul>
+                    <a href="/tutoring-services">Tutoring services</a>
+                    <a href="/about">About me</a>
+                    <a href="/blog">Blog</a>
+                </ul>
+            </nav>
+            <div class="contactUs">
+                <a href="/contact">Contact me</a>
+            </div>
+        </div>
+            <button class="menuToggle" aria-label="Mobile toggle menu">
+                <!-- <p>MENU</p> -->
+                <img class="hamburgerIcon" id="hamburgerIcon" src="../images/hamburger-icon.png" alt="hamburger menu icon">
+                <img class="closeIcon" id="closeIcon" src="../images/close-icon.png" alt="close menu icon">
+            </button>
+    </div>
+</header>
+
+
+<style>
+
+    .container{
+        max-width: 100%;
+        margin: 0 auto;
+    }
+
+    .headerNav{
+    height: 8.5rem;
+    width: 100%;
+    margin: 0rem;
+    padding: 0rem;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    background-color: #E96262;
+    }
+    .navItems{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    white-space: nowrap
+    }
+
+    .headerLogo{
+    display: flex;
+    justify-content: flex-start;
+    }
+
+    .headerLogo img{
+        width: 200px;
+        height: 100px;
+    }
+
+    .headerLinks ul{
+    display: flex;
+    justify-content: space-evenly;
+    gap: 2rem;
+    }
+
+    .headerLinks a{
+    text-decoration: none;
+    text-transform: uppercase;
+    color: #000;
+    transition-duration: .25s;
+    }
+
+    .headerLinks a:hover{
+    transition-duration: .25s;
+    color: #fff
+    }
+
+    .contactUs a{
+    display: inline-block;
+    text-decoration: none;
+    text-transform: uppercase;
+    margin: 0rem 0rem 0rem 2rem;
+    padding: 1rem 2rem;
+    background-color: #435058;
+    color: #fff;
+    border-radius: 5px;
+    transition-duration: .25s;
+    }
+
+    .contactUs a:hover{
+    transition-duration: .25s;
+    background-color: #8CDDFF;
+    color: #000;
+    transform: scale(1.05);
+    }
+
+    .menuToggle{
+        display: none;
+    }
+
+    /* Tablet formatting */
+@media (max-width: 768px) {
+
+    .headerNav{
+        width: 100%;
+    }
+
+    .headerLogo img{
+        width: 150px;
+        height: auto;
+        margin-left: 1rem;
+    }
+
+    .headerLinks ul{
+        gap: 1rem;
+    }
+
+    .contactUs{
+        margin-right: 1rem;
+        padding: 0rem 0rem;
+    }
+
+    .headerLinks ul{
+        justify-content: center;
+        padding-left: 5%;
+    }
+}
+
+/* Mobile formatting */
+@media (max-width: 480px){
+
+    .headerLogo img{
+        margin-left: 0%;
+    }
+
+    .menuToggle{
+        display: flex;
+        background: none;
+        border: none;
+        padding: 0%;
+        width: auto;
+        justify-content: center;
+        cursor: pointer;
+    }
+
+    .menuToggle button{
+        margin: 0%;
+        padding: 0%;
+    }
+
+    .hamburgerIcon{
+        width: 40%;
+        height: 100%;
+        display: block;
+    }
+
+    .closeIcon{
+        width: 20%;
+        height: 100%;
+        padding-top: 4%;
+        display: none;
+    }
+
+    .menuToggle{
+        z-index: 1000;
+    }
+
+    .navItems{
+        display: none;
+    }
+
+    .navItems.open{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: #8CDDFF;
+    width: 100%;
+    height: 100%;
+    z-index: 999;
+    }
+
+    .headerLinks ul{
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+        gap: 2rem;
+    }
+}
+
+</style>
+
+<script>
+    const menuToggle = document.querySelector('.menuToggle');
+    const navItems = document.getElementById('navItems');
+    const hamburgerIcon = document.getElementById('hamburgerIcon');
+
+    const hamburgerSrc = '../images/hamburger-icon.png';
+    const closeSrc = '../images/close-icon.png';
+
+    menuToggle.addEventListener('click', () => {
+        navItems.classList.toggle('open');
+        hamburgerIcon.src = navItems.classList.contains('open') ? closeSrc : hamburgerSrc;
+    });
+</script>

@@ -1,5 +1,17 @@
 ---
+import {client} from "../../tina/__generated__/client"
 
+import HeaderNav from "../components/tina/HeaderNav.astro";
+import HeroTwoColumn from "../components/tina/HeroTwoColumn.astro";
+import ThreeColumnBlock from "../components/tina/ThreeColumnBlock.astro";
+import TwoColOneColBlock from "../components/tina/TwoColOneColBlock.astro";
+import ContactFormBlock from "../components/tina/ContactFormBlock.astro";
+import FooterNav from "../components/tina/FooterNav.astro";
+
+const result = await client.queries.page ({ relativePath: "home.mdx"});
+const blocks = result.data.page.blocks;
+
+const pageTitle = "Ben Warner Maths Tutoring"
 ---
 
 <html lang="en">
@@ -9,9 +21,40 @@
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
+		<title>{pageTitle}</title>
 	</head>
 	<body>
-		<h1>Astro</h1>
+		<HeaderNav />
+
+			{blocks?.map((block) => {
+				if (!block) return null;
+
+				switch (block.__typename) {
+
+					case "PageBlocksHeroTwoColumn":
+						return <HeroTwoColumn {...block} />;
+					case "PageBlocksThreeColumnBlock":
+						return <ThreeColumnBlock {...block} />;
+					case "PageBlocksTwoColumnOneColumnBlock":
+						return <TwoColOneColBlock {...block} />;
+					case "PageBlocksContactFormBlock":
+						return <ContactFormBlock {...block} />;
+					default:
+						return null;
+
+				}
+			})}
+
+		<FooterNav />
 	</body>
 </html>
+
+<style>
+
+	body{
+		margin: 0rem;
+		padding: 0rem;
+		font-size: 1rem;
+	}
+
+</style>

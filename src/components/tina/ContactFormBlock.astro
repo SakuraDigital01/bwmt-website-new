@@ -1,0 +1,201 @@
+---
+
+---
+
+<div class="container">
+    <div class="block">
+        <div class="leftColumn">
+            <h2>Get in touch today</h2>
+            <p>Simply fill in the contact form here to get in touch about my tutoring services. <br><br> I will personally get back to you within 1-2 working days.</p>
+        </div>
+        <div class="rightColumn">
+            <div class="contactForm">
+                <div class="firstLine">
+                    <div class="name">
+                        <label for="name">Your name</label>
+                        <input type="text" id="name" name="name" placeholder="John Smith">
+                    </div>
+                    <div class="childsName">
+                        <label for="childsName">Your child's name</label>
+                        <input type="text" id="childsName" name="childName" placeholder="Alice">
+                </div>
+            </div>
+                <div class="secondLine">
+                    <label for="email">Your email</label>
+                    <input type="text" id="email" name="email" placeholder="johnsmith@gmail.com">
+                </div>
+                <div class="thirdLine">
+                    <label for="tuitionService">What level is your child at?</label>
+                    <div class="tuitionOptions">
+                        <label for="gcse">GCSE</label>
+                        <input type="radio" id="gcse" name="option">
+                        <label for="aLevel">A-Level</label>
+                        <input type="radio" id="aLevel" name="option">
+                        <label for="advanced">Advanced</label>
+                        <input type="radio" id="advanced" name="option">
+                    </div>
+
+                </div>
+                <button type="submit" id="submit">Submit</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+
+    /* div {
+        border: solid 2px red
+    } */
+
+    h2{
+        color: #000;
+        font-size: 4rem;
+        font-weight: 300;
+        margin: 5% 0%;
+    }
+
+    input[type="text"]{
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+    }
+
+    input[type="radio"]{
+    accent-color: #f07f83;
+    width: 1rem;
+    height: 1rem;
+    cursor: pointer;
+    }
+
+    .container{
+        max-width: auto;
+    }
+
+    .block{
+        padding: 0% 2.5%;
+        margin: 0rem;
+        height: 36rem;
+        background-color: #E3F3FF;
+        display: flex;
+    }
+
+    .leftColumn{
+        flex: 1;
+        display: block;
+        align-content: center;
+        padding-left: 5%;
+    }
+
+    .rightColumn{
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 5%;
+    }
+
+    /* .contactForm{
+        display: grid;
+        flex-direction: row;
+        gap: 1rem;
+        grid-template-columns: 1fr;
+        padding: 10% 18%;
+        background-color: #fff;
+        font-family: 'Inter', sans-serif;
+
+    } */
+
+    .contactForm{
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    width: 80%;
+    padding: 8% 8%;
+    background-color: #fff;
+    font-family: 'Inter', sans-serif;
+}
+
+    .firstLine{
+        display: flex;
+        gap: 1rem;
+    }
+
+    .name{
+        flex: 1;
+        /* margin-right: 5%; */
+    }
+
+    .childsName{
+        flex: 1;
+    }
+
+    .secondLine{
+        display: block;
+        flex-direction: row;
+    }
+
+    .thirdLine{
+        display: grid;
+    }
+
+    .tuitionOptions{
+        display: flex;
+        gap: .75rem;
+        padding-top: 3%;
+    }
+
+    .tuitionOptions label{
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    
+    }
+
+    #submit{
+        background-color: #8CDDFF;
+        border:none;
+        padding: 3% 0%;
+        font-size: 1rem;
+        text-transform: uppercase;
+        transition-duration: 0.25s;
+    }
+
+    #submit:hover{
+    cursor: pointer;
+    color: #fff;
+    transition-duration: 0.25s;
+    transform: scale(1.02)
+    }
+
+    @media (max-width: 768px){
+        .block{
+            flex-direction: column;
+            height: 42rem;
+        }
+
+        .leftColumn h2{
+            padding: 0%
+        }
+
+        .leftColumn p{
+            margin: 0%;
+        }
+
+        .rightColumn{
+            padding: 3%
+        }
+    }
+
+    @media (max-width: 480px){
+        .rightColumn{
+            margin-bottom: 3%;
+            
+        }
+    }
+
+
+</style>
