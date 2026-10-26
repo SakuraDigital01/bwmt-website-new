@@ -1,4 +1,6 @@
 // import { object } from "astro:schema";
+// import { boolean } from "astro:schema";
+// import TinaMarkdown from "@tinacms/astro/TinaMarkdown.astro";
 import { defineConfig } from "tinacms";
 
 // Your hosting provider likely exposes this as an environment variable
@@ -112,45 +114,76 @@ export default defineConfig({
             label: "Blocks",
             type: "object",
             list: true,
-                 templates:[{
+                 templates:[
+                  {                  
+                   name: "HeroOneColumn",
+                   label: "Hero block (no images)",
+                   fields:[
+                    {
+                        name: "heading",
+                        label: "Heading",
+                        type: "string",
+                    },
+                    {
+                      name: "introduction",
+                      label: "Introduction",
+                      type: "rich-text",
+                    },
+                    {
+                      name: "links",
+                      label: "Links",
+                      type: "object",
+                      list: true,
+                      fields:[
+                        {type:"string", name:"label", label:"Label"},
+                        {type:"string", name:"href", label:"Link"},]
+                    },
+                  ],
+                  },
+                  {
                    name: "HeroTwoColumn",
                    label: "Hero block",
                    fields:[
-                  {
-                      name: "heading",
-                      label: "Heading",
-                      type: "string",
-                   },
-                  {
-                    name: "introduction",
-                    label: "Introduction",
-                    type: "rich-text",
-                  },
-                  {
-                    name: "links",
-                    label: "Links",
-                    type: "object",
-                    list: true,
-                    fields:[
-                      {type:"string", name:"label", label:"Label"},
-                      {type:"string", name:"href", label:"Link"},]
-                  },
-                  {
-                    name: "backgroundImage",
-                    label: "Background image",
-                    type: "image",
-                  },
-                  {
-                    name: "frontImage",
-                    label: "Front image",
-                    type: "image",
-                  }
-                ]
+                    {
+                        name: "heading",
+                        label: "Heading",
+                        type: "string",
+                    },
+                    {
+                      name: "introduction",
+                      label: "Introduction",
+                      type: "rich-text",
+                    },
+                    {
+                      name: "links",
+                      label: "Links",
+                      type: "object",
+                      list: true,
+                      fields:[
+                        {type:"string", name:"label", label:"Label"},
+                        {type:"string", name:"href", label:"Link"},]
+                    },
+                    {
+                      name: "backgroundImage",
+                      label: "Background image",
+                      type: "image",
+                    },
+                    {
+                      name: "frontImage",
+                      label: "Front image",
+                      type: "image",
+                    }
+                  ]
                  },
                 {
                   name:"ThreeColumnBlock",
                   label: "Card link section",
                   fields:[
+                    {
+                      name: "removeLinks",
+                      label: "Remove links",
+                      type: "boolean",
+                    },
                     {
                       name: "heading",
                       label: "heading",
@@ -162,10 +195,23 @@ export default defineConfig({
                       type: "object",
                       list: true,
                       fields:[
-                          {name:"heading", label:"Heading", type:"string"},
-                          {name:"description", label:"Description",type:"rich-text"},
-                          {name:"href", label:"CTA Button", type:"string"}]
-                  }]
+                          {name:"cardHeading", label:"Heading", type:"string"},
+                          {name:"cardDescription", label:"Description",type:"rich-text"},
+                          {name:"cardLink", label:"CTA button link", type:"string"},
+                          {name:"cardLinkName", label:"CTA button text", type:"string"}],
+                       ui:{
+                         min: 3,
+                         max: 3,
+                         validate: (value) => {
+                          if (!value || value.length !== 3) {
+                            return "Please add exactly 3 cards";
+                          }
+                         }
+                        
+                       },
+                  },
+                ],
+
                 },
                 {
                   name: "TwoColumnOneColumnBlock",
@@ -199,6 +245,41 @@ export default defineConfig({
                 ]
                 },
                 {
+                  name:"ImageTextBlock",
+                  label: "Image and text",
+                  fields:[
+                    {
+                      name: "image",
+                      label: "Image",
+                      type: "image",
+                    },
+                    {
+                      name: "heading",
+                      label: "Heading",
+                      type: "string"
+                    },
+                    {
+                      name: "text",
+                      label: "Text",
+                      type: "rich-text"
+                    },
+                    {
+                      name: "ctaButton",
+                      label: "Button",
+                      type: "object",
+                      fields:[
+                        {name: "ctaButtonText", label: "button text", type: "string"},
+                        {name: "ctaButtonLink", label: "button link", type: "string"}
+                      ]
+                    },
+                                      {
+                      name: "reverseLayout",
+                      label: "Swap text and image",
+                      type: "boolean"
+                    }
+                  ]
+                },
+                {
                   name: "ContactFormBlock",
                   label: "Contact Form Block",
                   fields:[
@@ -217,8 +298,35 @@ export default defineConfig({
                       label: "Contact Form",
                       type: "string",
                       options: ['Simple' , 'Detailed']
+                    },
+                    {
+                      name: "whiteBackground",
+                      label: "White background",
+                      type: "boolean"
+                      
                     }
 
+                  ]
+                },
+                {
+                  name: "faqBlock",
+                  label: "FAQ Block",
+                  fields:[
+                    {
+                      name: "heading",
+                      label: "Heading",
+                      type: "string",
+                    },
+                    {
+                      name: "faqs",
+                      label: "FAQs",
+                      type: "object",
+                      list: true,
+                      fields:[
+                        {name: "faqHeading", label: "Question", type: "string"},
+                        {name: "faqText", label: "Anwser", type: "rich-text"}
+                      ]
+                    }
                   ]
                 }],  
            }

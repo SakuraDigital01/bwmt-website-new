@@ -5,7 +5,7 @@
 <header class="container">
     <div class="headerNav">
         <div class="headerLogo">
-                <img src="../images/Logo-top-nav-placeholder.jpg" alt="logo image">
+                <a href="/"><img src="../images/Logo-top-nav-placeholder.jpg" alt="logo image"></a>
             </div>
         <div class="navItems" id="navItems">
             <nav class="headerLinks">
@@ -201,13 +201,16 @@
 <script>
     const menuToggle = document.querySelector('.menuToggle');
     const navItems = document.getElementById('navItems');
-    const hamburgerIcon = document.getElementById('hamburgerIcon');
+    const hamburgerIcon = document.getElementById('hamburgerIcon') as HTMLImageElement | null;
 
-    const hamburgerSrc = '../images/hamburger-icon.png';
-    const closeSrc = '../images/close-icon.png';
+    const hamburgerSrc = '/images/hamburger-icon.png';
+    const closeSrc = '/images/close-icon.png';
 
-    menuToggle.addEventListener('click', () => {
+    if (menuToggle && navItems && hamburgerIcon){
+        menuToggle.addEventListener('click', () => {
         navItems.classList.toggle('open');
         hamburgerIcon.src = navItems.classList.contains('open') ? closeSrc : hamburgerSrc;
     });
+    }
+
 </script>

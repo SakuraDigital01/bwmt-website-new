@@ -1,0 +1,146 @@
+---
+import { TinaMarkdown } from "tinacms/dist/rich-text";
+import type { TinaMarkdownContent } from "tinacms/dist/rich-text";
+
+interface Props {
+    heading: string | null;
+    faqs:({
+        faqHeading: string | null;
+        faqText: TinaMarkdownContent | TinaMarkdownContent[] | null
+    } | null)[] | null
+}
+
+const {heading, faqs} = Astro.props
+
+---
+
+<div class="container">
+    <div class="block">
+        <h2>{heading}</h2>
+            <div class="faqs">
+                {faqs?.map((faq) => (
+                    <div class="faq">
+                        <button class="topLine" aria-expanded="false">
+                            <h3 class="faqHeading">{faq?.faqHeading}</h3>
+                            <img class="faqIcon" src="images/FAQ-arrow-closed.png" alt="">
+                        </button>
+                        <div class="faqText"><TinaMarkdown content={faq?.faqText} /></div>
+                    </div>
+                ))}
+            </div>
+    </div>
+</div>
+
+<style>
+
+h2{
+    font-size: 4rem;
+    font-weight: 300;
+    text-align: center;
+    padding: 2% 0%;
+    margin: 0%
+}
+
+.block{
+    margin: 0rem;
+    min-height: 26rem;
+    background-color:#F8F6E8 ;
+    padding-bottom: 2%;
+}
+
+.faqs{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.faq{
+    border: 1px solid #000;
+    padding: 1% 1%;
+    margin: 0.5% 0%;
+    text-align: start;
+    width: 100%;
+    max-width: 48rem;
+}
+
+.topLine{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+
+}
+
+.faqText{
+    display: none;
+}
+
+.faq.open .faqText{
+    display: block;
+}
+
+.faqIcon{
+    width: 40px;
+    height: 40px;
+    padding-right: 1%;
+}
+
+.topLine.faqIcon{
+    display: flex;
+    justify-content: end;
+}
+
+@media (max-width:768px){
+    h2{
+        font-size: 3rem;
+        padding: 5% 0%;
+    }
+
+    .block{
+        min-width: 20rem;
+    }
+
+    .faq{
+        width: 78%
+    }
+}
+
+@media (max-width:480px){
+    h2{
+        font-size: 2rem;
+    }
+
+    .faq{
+        width: 90%;
+    }
+}
+
+</style>
+
+<script>
+
+    const faqs = document.querySelectorAll('.faq');
+
+    faqs.forEach((faq) => {
+        const toggle = faq.querySelector('.topLine');
+        const icon = faq.querySelector('.faqIcon');
+
+        toggle.addEventListener('click', () => {
+            const isOpen = faq.classList.toggle('open');
+
+            toggle.setAttribute('aria-expanded', String(isOpen));
+            icon.src = isOpen
+                ? '/images/FAQ-arrow-open.png'
+                : '/images/FAQ-arrow-closed.png';
+        });
+    });
+
+</script>

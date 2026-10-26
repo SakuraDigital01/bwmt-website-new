@@ -1,7 +1,10 @@
 ---
+import { TinaMarkdown } from "tinacms/dist/rich-text";
+import type { TinaMarkdownContent } from "tinacms/dist/rich-text";
+
 interface Props {
     heading: string | null;
-    introduction: string | null;
+    introduction: TinaMarkdownContent | TinaMarkdownContent[] | null;
     backgroundImage: string | null;
     frontImage: string | null;
     links: ({ label: string | null; href: string | null } | null)[] | null;
@@ -14,7 +17,7 @@ const {heading, introduction, backgroundImage, frontImage}  = Astro.props;
     <div class="block">
     <div class="leftColumn">
         <h1>{heading}</h1>
-        <p class="introText">{introduction}</p>
+        <div class="introText"><TinaMarkdown content={introduction} /></div>
         <a href="/contact" class="ctaButton">Contact me</a>
         <a href="/about" class="ctaButton">About me</a>
     </div>
@@ -45,9 +48,13 @@ const {heading, introduction, backgroundImage, frontImage}  = Astro.props;
         padding-bottom: 0%;
     }
 
-/*    div{
-        border: solid 2 red;
+    .introText :global(p){
+        padding-top: 1%;
+        padding-bottom: 0%;
     }
+  /* div{
+        border: solid 2 red;
+    } */
 
 /* Puts border around all Div elements for checking positioning*/
 

@@ -3,8 +3,10 @@ import {client} from "../../tina/__generated__/client"
 
 import HeaderNav from "../components/tina/HeaderNav.astro";
 import HeroTwoColumn from "../components/tina/HeroTwoColumn.astro";
+import HeroOneColumn from "../components/tina/HeroOneColumn.astro";
 import ThreeColumnBlock from "../components/tina/ThreeColumnBlock.astro";
 import TwoColOneColBlock from "../components/tina/TwoColOneColBlock.astro";
+import ImageTextBlock from "../components/tina/ImageTextBlock.astro";
 import ContactFormBlock from "../components/tina/ContactFormBlock.astro";
 import FooterNav from "../components/tina/FooterNav.astro";
 
@@ -33,8 +35,12 @@ const pageTitle = "Ben Warner Maths Tutoring"
 
 					case "PageBlocksHeroTwoColumn":
 						return <HeroTwoColumn {...block} />;
+					case "PageBlocksHeroOneColumn":
+						return <HeroOneColumn {...block} />;	
 					case "PageBlocksThreeColumnBlock":
 						return <ThreeColumnBlock {...block} />;
+					case "PageBlocksImageTextBlock":
+						return <ImageTextBlock {...block} />;
 					case "PageBlocksTwoColumnOneColumnBlock":
 						return <TwoColOneColBlock {...block} />;
 					case "PageBlocksContactFormBlock":

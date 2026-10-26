@@ -1,0 +1,121 @@
+---
+import { TinaMarkdown } from "tinacms/dist/rich-text";
+import type { TinaMarkdownContent } from "tinacms/dist/rich-text";
+
+interface props{
+    image: string | null;
+    heading: string | null;
+    text: TinaMarkdownContent | TinaMarkdownContent[] | null;
+    ctaButton: {
+        ctaButtonText: string | null;
+        ctaButtonLink: string | null;
+    } | null;
+    reverseLayout?: boolean | null | undefined;
+
+}
+
+const {image, heading, text, ctaButton, ctaButtonText, ctaButtonLink, reverseLayout} = Astro.props
+
+---
+
+<div class="container">
+    <div class:list={["block", { reverse: reverseLayout }]}>
+        <div class="leftColumn">
+            <img class="image" src={image}>
+        </div>
+        <div class="rightColumn">
+            <h2 class="heading">{heading}</h2>
+            <div class="text"><TinaMarkdown content={text} /></div>
+            {ctaButton?.ctaButtonText && ctaButton?.ctaButtonLink && (
+                <a href={ctaButton.ctaButtonLink} class="ctaButton">{ctaButton.ctaButtonText}</a>
+            )}
+        </div>
+    </div>
+</div> 
+
+<style>
+
+    /* div{
+        border: solid 2px red;
+    } */
+
+    h2{
+        font-size: 4rem;
+        font-weight: 300;
+        margin: 2rem 0rem;
+    }
+
+.block{
+    display: flex;
+}
+
+.block.reverse{
+    flex-direction: row-reverse;
+}
+
+.leftColumn{
+    flex: 1.1
+}
+
+.image{
+    width: 75%;
+    margin: 2%;
+}
+
+.rightColumn{
+    flex: 0.9;
+    padding: 2%
+}
+
+.text{
+    margin: 2rem 0rem;
+}
+
+.ctaButton{
+    display: inline-block;
+    text-decoration: none;
+    font-size: 1.25rem;
+    background-color: #8CDDFF;
+    color: #000;
+    padding: 2% 5%;
+    border: none;
+    text-transform: uppercase;
+    transition-duration: .25s;
+}
+
+.ctaButton:hover{
+    transform: scale(1.05);
+    color: #fff;
+}
+
+    @media (max-width: 768px){
+
+        h2{
+        font-size: 2rem;
+        font-weight: 300;
+        margin: 1rem 0rem;
+    }
+
+        .image{
+            width: 100%;
+            padding: 0%;
+        }
+    }
+
+    @media (max-width: 480px){
+
+        .block{
+            flex-direction: column;
+        }
+
+        .image{
+            margin: 0%;
+        }
+
+        .block.reverse{
+            flex-direction: column-reverse;
+        }
+
+    }
+
+</style>

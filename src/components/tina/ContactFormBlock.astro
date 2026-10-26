@@ -1,12 +1,21 @@
 ---
+import { TinaMarkdown } from "tinacms/dist/rich-text";
+import type { TinaMarkdownContent } from "tinacms/dist/rich-text";
 
+interface Props {
+    heading: string | null;
+    description: TinaMarkdownContent | TinaMarkdownContent[] | null;
+    whiteBackground?: boolean | null;
+}
+
+const {heading, description, whiteBackground} = Astro.props
 ---
 
 <div class="container">
-    <div class="block">
+    <div class:list={["block", {white: whiteBackground} ]}>
         <div class="leftColumn">
-            <h2>Get in touch today</h2>
-            <p>Simply fill in the contact form here to get in touch about my tutoring services. <br><br> I will personally get back to you within 1-2 working days.</p>
+            <h2>{heading}</h2>
+            <div class="description"><TinaMarkdown content={description} /></div>
         </div>
         <div class="rightColumn">
             <div class="contactForm">
@@ -81,6 +90,15 @@
         height: 36rem;
         background-color: #E3F3FF;
         display: flex;
+    }
+
+    .block.white{
+        background-color: #fff;
+    }
+
+    .block.white .contactForm{
+        border: 1px solid #000;
+        border-radius: 5px;
     }
 
     .leftColumn{

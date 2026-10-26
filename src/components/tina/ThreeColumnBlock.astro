@@ -1,36 +1,39 @@
 ---
 
+import { TinaMarkdown } from "tinacms/dist/rich-text";
+import type { TinaMarkdownContent } from "tinacms/dist/rich-text";
+
+interface Props{
+    heading: string | null;
+     cards:({
+        cardHeading: string | null;
+        cardDescription: TinaMarkdownContent | TinaMarkdownContent[] | null;
+        cardLink: string | null;
+        cardLinkName: string | null;
+    } | null)[] | null;
+    removeLinks?: boolean | null; 
+}
+
+const {heading, cards, removeLinks} = Astro.props
+
 ---
 
 <div class="container">
-    <div class="block">
+    <div class:list={["block", {links: removeLinks} ]}>
         <div class="heading">
-            <h2>What levels of Maths I tutor</h2>
+            <h2>{heading}</h2>
         </div>
         <div class="cards">
-            <div class="card">
-                <h3>GCSE</h3>
-                <div class="textSection">
-                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do sdjh fkjlkjdf ljlkfdslkfj</p>
-                </div>
-                <a href="services/gcse-maths-tutoring" class="cta">Find out more</a>
-            </div>
-                <div class="card">
-                <h3>A-Level</h3>
-                <div class="textSection">
-                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do sdjh fkjlkjdf ljlkfdslkfj</p>
-                </div>
-                <a href="services/a-level-maths-tutoring" class="cta">Find out more</a>
-            </div>
-                <div class="card">
-                <h3>Advanced</h3>
-                <div class="textSection">
-                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do sdjh fkjlkjdf ljlkfdslkfj</p>
-                </div>
-                <a href="services/advanced-maths-tutoring" class="cta">Find out more</a>
-            </div>
+    {cards?.map((card) => (
+        <div class="card">
+            <h3>{card?.cardHeading}</h3>
+            <div class="textSection"><TinaMarkdown content={card?.cardDescription} /></div>
+            {!removeLinks && card?.cardLink && (
+                <a href={card.cardLink} class="cta">{card.cardLinkName}</a>
+            )}
+            </div>   
+        ))}
         </div>
-            
      </div>
 </div>
 
@@ -59,6 +62,29 @@
         margin: 0rem;
         height: 41rem;
         background-color: #ACD2FB; 
+    }
+
+    .block.links{
+        background-color: #E3F3FF;
+    }
+
+    .block.links h2{
+        color: #000;
+        font-weight: 300;
+    }
+
+    .block.links h3{
+    color: #000;
+    font-weight: 300;
+    }
+
+    .block.links .card{
+        background-color: #fff;
+        border: none;
+    }
+
+    .block.links .textSection{
+        color: #000;
     }
 
     .heading{
