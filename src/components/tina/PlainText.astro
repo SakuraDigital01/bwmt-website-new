@@ -1,0 +1,77 @@
+---
+
+import { TinaMarkdown } from "tinacms/dist/rich-text";
+import type { TinaMarkdownContent } from "tinacms/dist/rich-text";
+
+interface Props {
+    heading: string | null;
+    content: TinaMarkdownContent | TinaMarkdownContent[] | null;
+}
+
+const {heading, content} = Astro.props
+
+---
+<div class="container">
+    <div class="block">
+        <h1>{heading}</h1>
+        <div class="content"><TinaMarkdown content={content} /></div>
+    </div>
+</div>
+
+<style>
+
+    @import url('https://fonts.googleapis.com/css2?family=Inter:...&display=swap');
+
+    body {
+        font-family: 'Inter', sans-serif;
+    }
+
+    h1{
+        font-size: 4rem;
+        margin: 0%;
+        font-weight: 300;
+        text-align: center;
+    }
+
+    p{
+        padding-top: 1%;
+        padding-bottom: 0%;
+    }
+
+    /* div{
+        border: solid 2 red;
+    } */
+
+/* Puts border around all Div elements for checking positioning*/
+
+    .container{
+        max-width: 100%;
+        margin: 0;
+        padding: 5% 0%
+    }
+
+    .content{
+        padding: 1rem 22rem;
+    }
+
+    @media (max-width: 768px){
+
+    h1{
+        font-size: 2rem;
+    }
+
+    .content{
+        padding: 1rem 7rem;
+    }
+
+    }
+
+    @media (max-width: 480px){
+
+    .content{
+        padding: 1rem 4rem;
+    }
+
+    }
+
+</style>

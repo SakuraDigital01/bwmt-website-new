@@ -1,0 +1,370 @@
+---
+export const prerender = true;
+
+import { client } from "../../../tina/__generated__/client";
+import { TinaMarkdown } from "tinacms/dist/rich-text";
+import HeaderNav from "../../components/tina/HeaderNav.astro";
+import FooterNav from "../../components/tina/FooterNav.astro";
+import FAQ from "../../components/tina/faqBlock.astro";
+import TikTokEmbed from "../../components/tina/TikTokEmbed.astro";
+
+
+export async function getStaticPaths() {
+    const { data } = await client.queries.postConnection();
+    return data.postConnection.edges.map((edge) => ({
+        params: { slug: edge.node._sys.filename },
+        props: { relativePath: edge.node._sys.relativePath },
+    }));
+}
+
+const { slug } = Astro.params;
+const { data } = await client.queries.post({ relativePath: `${slug}.mdx` });
+const post = data.post;
+
+const { relativePath } = Astro.props;
+const page = data.page;
+
+const blocks: Record<string, any> = { FAQ, TikTokEmbed, tiktokembed: TikTokEmbed };
+
+const segments: any[] = [];
+for (const node of post.body?.children ?? []) {
+  if (node.type === "mdxJsxFlowElement" && blocks[node.name]) {
+    segments.push({ kind: "block", node });
+  } else {
+    const last = segments.at(-1);
+    if (last?.kind === "md") last.children.push(node);
+    else segments.push({ kind: "md", children: [node] });
+  }
+}
+
+function formatDate(value: string | null | undefined) {
+    if (!value) return "";
+    const d = new Date(value);
+    if (isNaN(d.getTime())) return "";
+    const day = d.getDate();
+    const suffix =
+        day % 10 === 1 && day !== 11 ? "st" :
+        day % 10 === 2 && day !== 12 ? "nd" :
+        day % 10 === 3 && day !== 13 ? "rd" : "th";
+    const month = d.toLocaleDateString("en-GB", { month: "long" });
+    return `${day}${suffix} ${month} ${d.getFullYear()}`;
+}
+
+---
+
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="icon" href="/favicon.ico" />
+        <meta name="viewport" content="width=device-width" />
+        <meta name="generator" content={Astro.generator} />
+        <title>{post.metaTitle ?? post.title}</title>
+        <meta name="description" content={post.metaDescription ?? ""} />
+
+        <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){ dataLayer.push(arguments); }
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        wait_for_update: 500
+      });
+    </script>
+
+    <script is:inline>
+      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+      })(window,document,'script','dataLayer','GTM-XXXXXXX');
+    </script>
+    </head>
+    <body>
+        <HeaderNav />
+
+        <article class="post">
+            <header class="header">
+                <img class=featuredImage src={post.featuredImage}>
+                <div class="blogInfo">
+                    <h1>{post.title}</h1>
+                        <p class="dates">
+                            <time datetime={post.postedDate}>Posted: {formatDate(post.postedDate)}</time>
+                            {post.updatedDate && (
+                            <>
+                            <span class="divider">|</span><time datetime={post.updatedDate}>Last updated: {formatDate(post.updatedDate)}</time></>
+                         )}
+                        </p>
+                        <div class="tags">
+                            {post.tags?.map((tag) => <span class="tag">{tag}</span>)}
+                        </div>
+                        <div class="author">
+                            <img class="authorImage" src="../images/hero-ben.png" alt="Ben Warner" />
+                            <p>Written by <a href="/about">Ben Warner</a></p>
+                        </div>
+                </div>
+</header>
+
+            <div class="blogContent">
+                <div class="blogBody">
+                    {segments.map((seg) => {
+                        if (seg.kind === "md") {
+                            return <TinaMarkdown content={{ type: "root", children: seg.children }} />;
+                            }
+                        const Block = blocks[seg.node.name];
+                            return <Block {...seg.node.props} />;
+                        })}
+                </div>
+
+                <div class="scrollSection">
+                    <div class="scrollLinks">
+                        <h3>Quick scroll menu</h3>
+                        <ul id="scrollLinks"></ul>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <FooterNav />
+    </body>
+</html>
+
+<style>
+
+    @import url('https://fonts.googleapis.com/css2?family=Inter:...&display=swap');
+
+    body{
+        font-family: 'Inter', sans-serif;
+        margin: 0rem;
+        padding: 0rem;
+    }
+
+    h1{
+        font-size: 4.5rem;
+        margin: 0%;
+        padding-top: 5%;
+        padding-right: 7%;
+        font-weight: 300;
+    }
+
+    .header{
+        display: flex;
+    }
+
+    .featuredImage{
+        max-width: 750px;
+        max-height: 450px;
+        aspect-ratio: 3 / 2;
+        gap: 2rem;
+        padding: 2% 5%;
+    }
+
+    time{
+        color: #989898;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-evenly;
+    }
+
+    .author{
+        display: flex;
+        align-items: center;
+        padding-top: 1%;
+    }
+
+    .authorImage{
+        max-width: 120px;
+        max-height: 120px;
+    }
+
+    .dates{
+        display: flex;
+        gap: 0.5rem;
+    }
+
+    .blogContent{
+        display: flex;
+    }
+
+    .blogBody{
+        background-color: #fff;
+        font-size: 1rem;
+        border-radius: 10px;
+        margin: 1% 5%;
+        padding: 2%;
+        flex: 1.4;
+    }
+
+    .blogBody h2{
+        font-size: 3rem;
+    }
+
+    .scrollSection{
+        align-self: flex-start;
+        margin: 1% 5% 1% 0%;
+        top: 2rem;
+        min-height: 20rem;
+        border-radius: 10px;
+        position: sticky;
+        padding: 2%;
+        flex: 0.4;
+        background-image: url("/images/Arebeske-pattern-num-1.webp");
+        list-style-type: none;
+    }
+
+    .scrollLinks{
+        background-color: #fff;
+    }
+
+    .scrollLinks h3{
+        background-color: #fff;
+        margin: 0 0 1.5rem;
+        padding: 0.75rem 1rem;
+        font-size: 1.25rem;
+        font-weight: 400;
+    }
+
+    .scrollLinks ul{
+        list-style-type: none;
+        font-size: 1.2rem;
+        padding: 0%;
+        text-decoration: none;
+    }
+
+    .scrollLinks li{
+        padding: 5%;
+    }
+
+    .scrollLinks :global(a){
+        display: block;
+        padding: 0.6rem 0.75rem;
+        text-decoration: none;
+    }
+
+    .blogBody :global(.faq) {
+        max-width: 100%;
+    }
+
+
+
+    .blogBody :global(h2){
+        font-size: 3rem;
+        font-weight: 300;
+    }
+
+    .blogBody :global(h3){
+        font-size: 1.5rem;
+        font-weight: 300;
+    }
+
+    .container :global(h2){
+        text-align: left;
+    }
+
+    .tags{
+        display: flex;
+    }
+    
+    .tag{
+        padding: 1.5% 5%;
+        margin: 0% .5%;
+        background-color: #ACD2FB;
+        border-radius: 20px;
+        color: #fff;
+    }
+
+    @media (max-width:768px){
+
+    .header{
+        display: flex;
+        flex-direction: column;
+    }
+
+    h1{
+        padding: 0% 5%;
+        font-size: 3rem;
+    }
+
+    .dates{
+        padding: 0% 5.5%;
+    }
+
+    .tags{
+        padding: 0% 5%;
+    }
+
+    .author{
+        padding: 0% 5%;
+    }
+
+    .blogBody :global(.block) {
+        max-width: 100%;
+    }
+
+    @media (max-width:480px){
+
+    .scrollSection{
+        display: none;
+    }
+
+    .dates{
+        display: flex;
+        font-size: 0.8rem;
+    }
+
+    .blogBody{
+        padding: 0% 3%;
+    }
+
+    .blogBody h2{
+        font-size: 2rem;
+    }
+
+    }
+
+    }
+
+</style>
+
+<script>
+    const headings = document.querySelectorAll('.blogBody h2, .blogBody h3:not(.faqHeading)');
+    const list = document.getElementById('scrollLinks');
+
+    if (!headings.length) {
+        document.querySelector('.scrollSection')?.remove();
+    } else {
+        headings.forEach((heading, i) => {
+            let id = (heading.textContent ?? '')
+                .toLowerCase()
+                .trim()
+                .replace(/[^a-z0-9]+/g, '-')
+                .replace(/(^-|-$)/g, '') || `section-${i}`;
+            if (document.getElementById(id)) id = `${id}-${i}`;
+            heading.id = id;
+
+            const li = document.createElement('li');
+            if (heading.tagName === 'H3') li.className = 'sub';
+
+            const a = document.createElement('a');
+            a.href = `#${id}`;
+            a.textContent = heading.textContent;
+
+            li.appendChild(a);
+            list?.appendChild(li);
+        
+            const links = list?.querySelectorAll('a');
+                const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        links?.forEach((l) => l.classList.remove('active'));
+                        list?.querySelector(`a[href="#${entry.target.id}"]`)?.classList.add('active');
+        }
+    });
+}, { rootMargin: '0px 0px -70% 0px' });
+
+headings.forEach((h) => observer.observe(h))
+        });
+    }
+</script>

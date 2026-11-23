@@ -9,30 +9,25 @@ import TwoColOneColBlock from "../components/tina/TwoColOneColBlock.astro";
 import ImageTextBlock from "../components/tina/ImageTextBlock.astro";
 import ContactFormBlock from "../components/tina/ContactFormBlock.astro";
 import FaqBlock from "../components/tina/faqBlock.astro";
+import PlainTextBlock from "../components/tina/PlainText.astro";
 import FooterNav from "../components/tina/FooterNav.astro";
 
 export async function getStaticPaths() {
-    const response = await client.queries.pageConnection();
-    
-    return (response.data.pageConnection.edges ?? [])
+    const { data } = await client.queries.pageConnection();
+
+    return (data.pageConnection.edges ?? [])
         .filter((edge) => edge?.node?._sys.relativePath !== "home.mdx")
-        .map((edge) => {
-            const relativePath = edge!.node!._sys.relativePath;
-            const slug = relativePath.replace(/\.mdx$/ , "");
+        .map((edge) => ({
+            params: { slug: edge!.node!.slug || edge!.node!._sys.filename },
+            props: { relativePath: edge!.node!._sys.relativePath },
+        }));
+}
 
-        return { 
-        params: {slug},
-        props: {relativePath},
-        };
-    });
-};
-
-const {relativePath} = Astro.props;
-const result = await client.queries.page({relativePath});
-const blocks = result.data.page.blocks;
-
+const { relativePath } = Astro.props;
+const result = await client.queries.page({ relativePath });
+const page = result.data.page;
+const blocks = page.blocks;
 ---
-
 
 <html lang="en">
 	<head>
@@ -41,7 +36,28 @@ const blocks = result.data.page.blocks;
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
-		<title>{relativePath}</title>
+		<title>{page.metaTitle ?? page.title}</title>
+        <meta name="description" content={page.metaDescription ?? ""} />
+
+				      <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){ dataLayer.push(arguments); }
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        wait_for_update: 500
+      });
+    </script>
+
+    <script is:inline>
+      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+      })(window,document,'script','dataLayer','GTM-XXXXXXX');
+    </script>
 	</head>
 	<body>
 		<HeaderNav />
@@ -65,6 +81,8 @@ const blocks = result.data.page.blocks;
 						return <ContactFormBlock {...block} />;
 					case "PageBlocksFaqBlock":
 						return <FaqBlock {...block} />;
+					case "PageBlocksPlainTextBlock":
+						return <PlainTextBlock {...block} />;
 					default:
 						return null;
 

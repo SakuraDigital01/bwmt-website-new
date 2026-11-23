@@ -4,28 +4,29 @@ import type { TinaMarkdownContent } from "tinacms/dist/rich-text";
 
 interface Props {
     heading: string | null;
-    faqs:({
+    items:({
         faqHeading: string | null;
-        faqText: TinaMarkdownContent | TinaMarkdownContent[] | null
+        faqText: string | null
     } | null)[] | null
 }
 
-const {heading, faqs} = Astro.props
+const {heading, items} = Astro.props
 
 ---
 
 <div class="container">
     <div class="block">
         <h2>{heading}</h2>
-            <div class="faqs">
-                {faqs?.map((faq) => (
-                    <div class="faq">
-                        <button class="topLine" aria-expanded="false">
+            <div class="items">
+                {items?.map((faq) => (
+                    <details class="faq">
+                        <summary class="topLine">
                             <h3 class="faqHeading">{faq?.faqHeading}</h3>
-                            <img class="faqIcon" src="images/FAQ-arrow-closed.png" alt="">
-                        </button>
-                        <div class="faqText"><TinaMarkdown content={faq?.faqText} /></div>
-                    </div>
+                            <img class="faqIcon closedIcon" src="/images/FAQ-arrow-closed.png" alt="">
+                            <img class="faqIcon openIcon" src="/images/FAQ-arrow-open.png" alt="">
+                        </summary>
+                        <div class="faqText"><p>{faq?.faqText}</p></div>
+                    </details>
                 ))}
             </div>
     </div>
@@ -76,14 +77,22 @@ h2{
     font: inherit;
     text-align: start;
     cursor: pointer;
-
+    list-style: none;
 }
 
-.faqText{
+.topLine::-webkit-details-marker{
     display: none;
 }
 
-.faq.open .faqText{
+.openIcon{
+    display: none;
+}
+
+.faq[open] .closedIcon{
+    display: none;
+}
+
+.faq[open] .openIcon{
     display: block;
 }
 
@@ -124,23 +133,3 @@ h2{
 }
 
 </style>
-
-<script>
-
-    const faqs = document.querySelectorAll('.faq');
-
-    faqs.forEach((faq) => {
-        const toggle = faq.querySelector('.topLine');
-        const icon = faq.querySelector('.faqIcon');
-
-        toggle.addEventListener('click', () => {
-            const isOpen = faq.classList.toggle('open');
-
-            toggle.setAttribute('aria-expanded', String(isOpen));
-            icon.src = isOpen
-                ? '/images/FAQ-arrow-open.png'
-                : '/images/FAQ-arrow-closed.png';
-        });
-    });
-
-</script>

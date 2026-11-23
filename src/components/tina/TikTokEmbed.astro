@@ -1,0 +1,31 @@
+---
+const { videoID } = Astro.props;
+---
+
+{videoID && (
+  <div class="tiktok">
+    <iframe
+      src={`https://www.tiktok.com/player/v1/${videoID}`}
+      loading="lazy"
+      allowfullscreen
+      title="TikTok video"
+    ></iframe>
+  </div>
+)}
+
+<style>
+
+.tiktok{
+    display: flex;
+    justify-content: center;
+    margin: 2rem 0rem;
+}
+
+iframe{
+    width: 400px;
+    height: 600px;
+    max-width: 100%;
+    border: 0;
+}
+
+</style>

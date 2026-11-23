@@ -185,6 +185,7 @@
     background-color: #8CDDFF;
     width: 100%;
     height: 100%;
+    overflow-y: hidden;
     z-index: 999;
     }
 
@@ -194,6 +195,10 @@
         text-align: center;
         gap: 2rem;
     }
+
+    :global(body.no-scroll) {
+         overflow: hidden;
+}
 }
 
 </style>
@@ -210,6 +215,7 @@
         menuToggle.addEventListener('click', () => {
         navItems.classList.toggle('open');
         hamburgerIcon.src = navItems.classList.contains('open') ? closeSrc : hamburgerSrc;
+        document.body.classList.toggle('no-scroll');
     });
     }
 

@@ -20,7 +20,8 @@
     "@types/react-dom": "^19.3.0",
     "astro": "^7.2.10",
     "tailwindcss": "^4.3.3",
-    "tinacms": "^3.12.1"
+    "tinacms": "^3.12.1",
+    "vanilla-cookieconsent": "^3.3.0"
   },
   "allowScripts": {
     "esbuild": true

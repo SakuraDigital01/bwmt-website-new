@@ -1,6 +1,7 @@
 // import { object } from "astro:schema";
 // import { boolean } from "astro:schema";
 // import TinaMarkdown from "@tinacms/astro/TinaMarkdown.astro";
+// import { date } from "astro:schema";
 import { defineConfig } from "tinacms";
 
 // Your hosting provider likely exposes this as an environment variable
@@ -40,55 +41,149 @@ export default defineConfig({
       {
         name: "post",
         label: "Blogs",
+        format: "mdx",
+                 ui: {
+            filename: {
+              readonly: false,
+              slugify: (values) => {
+                return `${values?.slug || values?.title || ""}`
+                  .toLowerCase()
+                  .trim()
+                  .replace(/[^a-z0-9]+/g, "-")
+                  .replace(/(^-|-$)/g, "");
+              },
+            },
+          },
         path: "content/blog",
         fields: [
           {
             type: "string",
-            name: "eyebrow",
-            label: "Eyebrow",
+            name: "title",
+            label: "Page name",
+            isTitle: true,
+            required: true,
+            description: "The name of the page, used for internal purposes. This is what you will see the page called in the backend"
+
+           },
+           {
+            type: "string",
+            name: "slug",
+            label: "URL Slug",
+            //required: true,
+            description: "the traling URL for this page. Make sure this is accurate to the page, has hyphens for spaces and doesn't include upper cases"
+           },
+           {
+            type: "string",
+            name: "metaTitle",
+            label: "Meta title",
+            //required: true,
+            description: "The public name of the page seen in search engines. Try to include the focus keyword for SEO purposes here (e.g Home | Ben Warner Maths Tutoring)...max limit is 60 characters"
+           },
+           {
+            type: "string",
+            name: "metaDescription",
+            label: "Meta description",
+            //required: true,
+            ui:{component: "textarea"},
+            description: "Descrive what your page is about. Try to include the focus keyword for SEO purposes here - max limit is 160 characters"
+           },
+          {
+            type: "datetime",
+            name: "postedDate",
+            label: "Date posted",
+          },
+          {
+            type: "datetime",
+            name: "updatedDate",
+            label: "Last updated"
           },
           {
             type: "string",
-            name: "title",
-            label: "Headline",
-            isTitle: true,
-            required: true,
+            name: "tags",
+            label: "Tags",
+            list: true,
+            ui:{
+              max: 3,
+            },
+            options:[
+              {
+                value: "GCSE",
+                label: "GCSE"
+              },
+              {
+                value: "A-Level",
+                label: "A-Level"
+              },
+              {
+                value: "Advanced",
+                label: "Advanced",
+              },
+            ]
+
+          },
+          {
+            type: "image",
+            name: "featuredImage",
+            label: "Featured image",
           },
           {
             type: "rich-text",
             name: "body",
-            label: "Tagline",
+            label: "Blog post",
             isBody: true,
-          },
-          {
-            type: "object",
-            name: "ctaPrimary",
-            label: "Primary button",
-            fields: [
-              { type: "string", name: "label", label: "Label" },
-              { type: "string", name: "href", label: "Link" },
-            ],
-          },
-          {
-            type: "object",
-            name: "ctaSecondary",
-            label: "Secondary button",
-            fields: [
-              { type: "string", name: "label", label: "Label" },
-              { type: "string", name: "href", label: "Link" },
-            ],
+            templates: [
+              {
+                name: "TikTokEmbed",
+                label: "TikTok Video Embed",
+                fields:[{
+                    name: "videoID",
+                    label: "Video ID",
+                    type: "string",
+                  },
+                ]
+              },
+              {
+                name: "FAQ",
+                label: "FAQ section",
+                fields: [
+                  {
+                    name: "heading",
+                    label: "Heading",
+                    type: "string"
+                  },
+                  {
+                    name: "items",
+                    label: "Questions",
+                    type: "object",
+                    list: true,
+                    ui: { itemProps: (item) => ({ label: item?.faqHeading }) },
+                        fields: [
+                        { type: "string", name: "faqHeading", label: "Question" },
+                        { type: "string", name: "faqText", label: "Answer", ui: { component: "textarea" } },
+                      ]
+                    }]
+              },
+           ],
           },
         ],
-        ui: {
-          // Opens the /tinacms-demo page for visual editing. Change or remove to fit your site.
-          router: () => "/tinacms-demo",
-        },
       },
       {
          name: "page",
          label: "Service Pages",
          path: "content/pages",
          format: "mdx",
+         ui: {
+            filename: {
+              readonly: false,
+              slugify: (values) => {
+                return `${values?.slug || values?.title || ""}`
+                  .toLowerCase()
+                  .trim()
+                  .replace(/[^a-z0-9]+/g, "-")
+                  .replace(/(^-|-$)/g, "");
+              },
+            },
+          },
          fields: [
            {
             type: "string",
@@ -96,18 +191,30 @@ export default defineConfig({
             label: "Page name",
             isTitle: true,
             required: true,
+            description: "The name of the page, used for internal purposes. This is what you will see the page called in the backend"
+
            },
            {
             type: "string",
             name: "slug",
             label: "URL Slug",
-            // required: true,
+            //required: true,
+            description: "the traling URL for this page. Make sure this is accurate to the page, has hyphens for spaces and doesn't include upper cases"
+           },
+           {
+            type: "string",
+            name: "metaTitle",
+            label: "Meta title",
+            //required: true,
+            description: "The public name of the page seen in search engines. Try to include the focus keyword for SEO purposes here (e.g Home | Ben Warner Maths Tutoring)...max limit is 60 characters"
            },
            {
             type: "string",
             name: "metaDescription",
             label: "Meta description",
-            // required: true
+            //required: true,
+            ui:{component: "textarea"},
+            description: "Descrive what your page is about. Try to include the focus keyword for SEO purposes here - max limit is 160 characters"
            },
            {
             name: "blocks",
@@ -324,8 +431,24 @@ export default defineConfig({
                       list: true,
                       fields:[
                         {name: "faqHeading", label: "Question", type: "string"},
-                        {name: "faqText", label: "Anwser", type: "rich-text"}
+                        {name: "faqText", label: "Anwser", type: "string"}
                       ]
+                    }
+                  ]
+                },
+                {
+                  name: "PlainTextBlock",
+                  label: "Plain text block",
+                  fields:[
+                    {
+                      name: "heading",
+                      label: "Heading",
+                      type: "string"
+                    },
+                    {
+                      name: "content",
+                      label: "Content",
+                      type: "rich-text"
                     }
                   ]
                 }],  

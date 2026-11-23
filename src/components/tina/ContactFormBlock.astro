@@ -18,7 +18,7 @@ const {heading, description, whiteBackground} = Astro.props
             <div class="description"><TinaMarkdown content={description} /></div>
         </div>
         <div class="rightColumn">
-            <div class="contactForm">
+            <form class="contactForm" id="contactForm" action="" method="POST">
                 <div class="firstLine">
                     <div class="name">
                         <label for="name">Your name</label>
@@ -27,26 +27,26 @@ const {heading, description, whiteBackground} = Astro.props
                     <div class="childsName">
                         <label for="childsName">Your child's name</label>
                         <input type="text" id="childsName" name="childName" placeholder="Alice">
+                    </div>
                 </div>
-            </div>
                 <div class="secondLine">
                     <label for="email">Your email</label>
-                    <input type="text" id="email" name="email" placeholder="johnsmith@gmail.com">
+                    <input type="email" id="email" name="email" placeholder="johnsmith@gmail.com">
                 </div>
                 <div class="thirdLine">
                     <label for="tuitionService">What level is your child at?</label>
                     <div class="tuitionOptions">
                         <label for="gcse">GCSE</label>
-                        <input type="radio" id="gcse" name="option">
+                        <input type="radio" id="gcse" value="GCSE" name="option">
                         <label for="aLevel">A-Level</label>
-                        <input type="radio" id="aLevel" name="option">
+                        <input type="radio" id="aLevel" value="A-Level" name="option">
                         <label for="advanced">Advanced</label>
-                        <input type="radio" id="advanced" name="option">
+                        <input type="radio" id="advanced" value="Advances" name="option">
                     </div>
-
                 </div>
-                <button type="submit" id="submit">Submit</button>
-            </div>
+                <button type="submit" id="submitBtn">Submit</button>
+                <span id="statusMsg"></span>
+            </form>
         </div>
     </div>
 </div>
@@ -65,6 +65,15 @@ const {heading, description, whiteBackground} = Astro.props
     }
 
     input[type="text"]{
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+    }
+
+    input[type="email"]{
     box-sizing: border-box;
     width: 100%;
     padding: 0.75rem;
@@ -173,7 +182,7 @@ const {heading, description, whiteBackground} = Astro.props
     
     }
 
-    #submit{
+    #submitBtn{
         background-color: #8CDDFF;
         border:none;
         padding: 3% 0%;
@@ -182,7 +191,7 @@ const {heading, description, whiteBackground} = Astro.props
         transition-duration: 0.25s;
     }
 
-    #submit:hover{
+    #submitBtn:hover{
     cursor: pointer;
     color: #fff;
     transition-duration: 0.25s;
@@ -217,3 +226,45 @@ const {heading, description, whiteBackground} = Astro.props
 
 
 </style>
+
+<script>
+
+    const form = document.querySelector<HTMLFormElement>("#contactForm");
+    const submitBtn = document.querySelector<HTMLButtonElement>("#submitBtn");
+    const statusMsg = document.querySelector<HTMLSpanElement>("#statusMsg");
+
+    if (form && submitBtn && statusMsg) {
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Sending...";
+
+            const formData = new FormData(form);
+
+            try {
+                const response = await fetch("https://formbold.com/s/6lnrd", {
+                    method: "POST",
+                    body: formData,
+                    headers: { Accept: "application/json" },
+                });
+
+                if (response.ok) {
+                    statusMsg.textContent = "Thank you! Your message has been sent.";
+                    statusMsg.className = "success";
+                    form.reset();
+                } else {
+                    const errorData = await response.json();
+                    statusMsg.textContent = errorData.message || "Failed to send message.";
+                    statusMsg.className = "error";
+                }
+            } catch (error) {
+                statusMsg.textContent = "Network error. Please try again.";
+                statusMsg.className = "error";
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = "Submit";
+            }
+        });
+    }
+
+</script>
