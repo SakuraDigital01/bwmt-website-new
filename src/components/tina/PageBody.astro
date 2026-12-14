@@ -1,0 +1,44 @@
+---
+// @ts-nocheck
+import type { PageQuery } from '../../../tina/__generated__/types';
+import HeroTwoColumn from './HeroTwoColumn.astro';
+import HeroOneColumn from './HeroOneColumn.astro';
+import ThreeColumnBlock from './ThreeColumnBlock.astro';
+import TwoColOneColBlock from './TwoColOneColBlock.astro';
+import ImageTextBlock from './ImageTextBlock.astro';
+import ContactFormBlock from './ContactFormBlock.astro';
+import FaqBlock from './faqBlock.astro';
+import PlainTextBlock from './PlainText.astro';
+
+interface Props {
+  data?: PageQuery['page'] | null;
+}
+const { data } = Astro.props;
+const blocks = data?.blocks;
+---
+
+
+{blocks?.map((block) => {
+  if (!block) return null;
+
+  switch (block.__typename) {
+    case 'PageBlocksHeroTwoColumn':
+      return <HeroTwoColumn {...block} />;
+    case 'PageBlocksHeroOneColumn':
+      return <HeroOneColumn {...block} />;
+    case 'PageBlocksThreeColumnBlock':
+      return <ThreeColumnBlock {...block} />;
+    case 'PageBlocksImageTextBlock':
+      return <ImageTextBlock {...block} />;
+    case 'PageBlocksTwoColOneColBlock':
+      return <TwoColOneColBlock {...block} />;
+    case 'PageBlocksContactFormBlock':
+      return <ContactFormBlock {...block} />;
+    case 'PageBlocksFaqBlock':
+      return <FaqBlock {...block} />;
+    case 'PageBlocksPlainTextBlock':
+      return <PlainTextBlock {...block} />;
+    default:
+      return null;
+  }
+})}

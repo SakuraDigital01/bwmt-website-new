@@ -43,6 +43,8 @@ export default defineConfig({
         label: "Blogs",
         format: "mdx",
                  ui: {
+            router: ({ document }) => `/blog/${document._sys.filename}`,
+            //router: ({ document }) => `/blog/test-1`,
             filename: {
               readonly: false,
               slugify: (values) => {
@@ -173,6 +175,8 @@ export default defineConfig({
          path: "content/pages",
          format: "mdx",
          ui: {
+          router: ({ document }) => 
+            document._sys.filename === 'home' ? '/' : `/${document._sys.filename}`,
             filename: {
               readonly: false,
               slugify: (values) => {
@@ -321,11 +325,11 @@ export default defineConfig({
 
                 },
                 {
-                  name: "TwoColumnOneColumnBlock",
+                  name: "TwoColOneColBlock",
                   label:"Large image & CTAs",
                   fields:[
                     {
-                    name: "image", 
+                    name: "frontImage", 
                     label:"Image",
                     type: "image"
                   },
@@ -340,16 +344,23 @@ export default defineConfig({
                     type: "rich-text"
                   },
                   {
-                    name: "links",
-                    label: "Links",
-                    type: "object",
-                    list: true,
-                    fields:[
-                          {name: "label", label: "Label", type: "string"},
-                          {name: "href", label:"Link", type: "string"}
-                    ]
-                  }
-                ]
+                      name: "links",
+                      label: "Links",
+                      type: "object",
+                      list: true,
+                      fields: [
+                        { name: "label", label: "Label", type: "string" },
+                        { name: "href", label: "Link", type: "string" },
+                      ],
+                      ui: {
+                        validate: (value) => {
+                          if (!value || value.length < 1 || value.length > 3) {
+                            return "Please add between 1 and 3 links";
+                          }
+                        },
+                      },
+                    },
+                  ],
                 },
                 {
                   name:"ImageTextBlock",
@@ -379,7 +390,7 @@ export default defineConfig({
                         {name: "ctaButtonLink", label: "button link", type: "string"}
                       ]
                     },
-                                      {
+                    {
                       name: "reverseLayout",
                       label: "Swap text and image",
                       type: "boolean"
@@ -425,14 +436,15 @@ export default defineConfig({
                       type: "string",
                     },
                     {
-                      name: "faqs",
+                      name: "items",
                       label: "FAQs",
                       type: "object",
                       list: true,
                       fields:[
                         {name: "faqHeading", label: "Question", type: "string"},
                         {name: "faqText", label: "Anwser", type: "string"}
-                      ]
+                      ],
+                      ui:{component: "textarea"}
                     }
                   ]
                 },

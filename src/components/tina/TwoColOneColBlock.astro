@@ -1,20 +1,39 @@
 ---
+import TinaMarkdown from '@tinacms/astro/TinaMarkdown.astro';
+import { tinaField } from '@tinacms/astro/tina-field';
 
+type LinkItem = {
+  label: string | null;
+  href: string | null;
+};
+
+type Props = {
+  frontImage: string | null;
+  heading: string | null;
+  description: any;
+  links: (LinkItem | null)[] | null;
+};
+
+const { frontImage, heading, description, links } = Astro.props;
 ---
 
 <div class="container">
-    <div class="block">
-        <div class="leftColumn">
-            <img class="frontImage" src="../images/essex-map.png">
-        </div>
-        <div class="rightColumn">
-            <h2>Areas I cover</h2>
-            <p>I am based in Halstead, North Essex, close to large towns like Braintree and Sudbury.<br><br>I commute across North Essex and South Suffolk for students of all levels, as well as tutoring online via Zoom.</p>
-            <a href="/locations/north-essex" class="ctaLinks">North Essex locations</a>
-            <a href="/locations/south-suffolk" class="ctaLinks">South Suffolk locations</a>
-            <a href="/services/online-maths-tutoring" class="ctaLinks">Online tutoring options</a>
-        </div>
+  <div class="block">
+    <div class="leftColumn">
+      <img class="frontImage" data-tina-field={tinaField(Astro.props, 'frontImage')} src={frontImage} alt="" />
     </div>
+    <div class="rightColumn">
+      <h2 data-tina-field={tinaField(Astro.props, 'heading')}>{heading}</h2>
+      <div class="content" data-tina-field={tinaField(Astro.props, 'description')}>
+        <TinaMarkdown content={description} />
+      </div>
+      {links?.map((link) => link && (
+        <a href={link.href ?? '#'} class="ctaLinks" data-tina-field={tinaField(link, 'label')}>
+          {link.label}
+        </a>
+      ))}
+    </div>
+  </div>
 </div>
 
 <style>

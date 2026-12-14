@@ -1,6 +1,7 @@
 ---
-import { TinaMarkdown } from "tinacms/dist/rich-text";
-import type { TinaMarkdownContent } from "tinacms/dist/rich-text";
+import TinaMarkdown from '@tinacms/astro/TinaMarkdown.astro';
+import type { TinaMarkdownContent } from 'tinacms/dist/rich-text';
+import { tinaField } from '@tinacms/astro/tina-field';
 
 interface props{
     image: string | null;
@@ -21,13 +22,13 @@ const {image, heading, text, ctaButton, ctaButtonText, ctaButtonLink, reverseLay
 <div class="container">
     <div class:list={["block", { reverse: reverseLayout }]}>
         <div class="leftColumn">
-            <img class="image" src={image}>
+            <img data-tina-field={tinaField(Astro.props, 'image')} class="image" src={image}>
         </div>
         <div class="rightColumn">
-            <h2 class="heading">{heading}</h2>
-            <div class="text"><TinaMarkdown content={text} /></div>
+            <h2 data-tina-field={tinaField(Astro.props, 'heading')} class="heading">{heading}</h2>
+            <div data-tina-field={tinaField(Astro.props, 'text')} class="text"><TinaMarkdown content={text} /></div>
             {ctaButton?.ctaButtonText && ctaButton?.ctaButtonLink && (
-                <a href={ctaButton.ctaButtonLink} class="ctaButton">{ctaButton.ctaButtonText}</a>
+                <a data-tina-field={tinaField(Astro.props, 'ctaButton')} href={ctaButton.ctaButtonLink} class="ctaButton">{ctaButton.ctaButtonText}</a>
             )}
         </div>
     </div>

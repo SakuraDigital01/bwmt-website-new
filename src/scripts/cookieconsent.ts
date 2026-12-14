@@ -14,6 +14,34 @@ function syncConsent() {
   });
 }
 
+let gtmLoaded = false;
+
+function loadGTM() {
+  if (gtmLoaded) return;
+  gtmLoaded = true;
+  (function (w: any, d, s, l, i) {
+    w[l] = w[l] || [];
+    w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    const f = d.getElementsByTagName(s)[0];
+    const j = d.createElement(s) as HTMLScriptElement;
+    j.async = true;
+    j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i;
+    f.parentNode!.insertBefore(j, f);
+  })(window, document, 'script', 'dataLayer', 'GTM-XXXXXXX');
+}
+
+function syncConsent() {
+  const analytics = CookieConsent.acceptedCategory('analytics');
+  const marketing = CookieConsent.acceptedCategory('marketing');
+  window.gtag('consent', 'update', {
+    analytics_storage: analytics ? 'granted' : 'denied',
+    ad_storage: marketing ? 'granted' : 'denied',
+    ad_user_data: marketing ? 'granted' : 'denied',
+    ad_personalization: marketing ? 'granted' : 'denied',
+  });
+  if (analytics || marketing) loadGTM();
+}
+
 CookieConsent.run({
   guiOptions: {
     consentModal: { layout: 'box inline', position: 'bottom left', equalWeightButtons: true },

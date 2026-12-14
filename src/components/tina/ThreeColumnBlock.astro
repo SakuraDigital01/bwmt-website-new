@@ -1,7 +1,8 @@
 ---
 
-import { TinaMarkdown } from "tinacms/dist/rich-text";
-import type { TinaMarkdownContent } from "tinacms/dist/rich-text";
+import TinaMarkdown from '@tinacms/astro/TinaMarkdown.astro';
+import type { TinaMarkdownContent } from 'tinacms/dist/rich-text';
+import { tinaField } from '@tinacms/astro/tina-field';
 
 interface Props{
     heading: string | null;
@@ -20,16 +21,16 @@ const {heading, cards, removeLinks} = Astro.props
 
 <div class="container">
     <div class:list={["block", {links: removeLinks} ]}>
-        <div class="heading">
+        <div data-tina-field={(Astro.props, 'heading')} class="heading">
             <h2>{heading}</h2>
         </div>
         <div class="cards">
     {cards?.map((card) => (
         <div class="card">
-            <h3>{card?.cardHeading}</h3>
-            <div class="textSection"><TinaMarkdown content={card?.cardDescription} /></div>
+            <h3 data-tina-field={tinaField(Astro.props, 'cardHeading')}>{card?.cardHeading}</h3>
+            <div data-tina-field={tinaField(Astro.props, 'cardDescription')} class="textSection"><TinaMarkdown content={card?.cardDescription} /></div>
             {!removeLinks && card?.cardLink && (
-                <a href={card.cardLink} class="cta">{card.cardLinkName}</a>
+                <a data-tina-field={(Astro.props, 'cardLink')} href={card.cardLink} class="cta">{card.cardLinkName}</a>
             )}
             </div>   
         ))}

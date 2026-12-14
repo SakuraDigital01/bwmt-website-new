@@ -1,12 +1,14 @@
 ---
-import { TinaMarkdown } from "tinacms/dist/rich-text";
-import type { TinaMarkdownContent } from "tinacms/dist/rich-text";
+import TinaMarkdown from '@tinacms/astro/TinaMarkdown.astro';
+import type { TinaMarkdownContent } from 'tinacms/dist/rich-text';
+import { tinaField } from '@tinacms/astro/tina-field';
+
 
 interface Props {
     heading: string | null;
     items:({
         faqHeading: string | null;
-        faqText: string | null
+        faqText: TinaMarkdownContent | TinaMarkdownContent[] | null;
     } | null)[] | null
 }
 
@@ -15,21 +17,23 @@ const {heading, items} = Astro.props
 ---
 
 <div class="container">
-    <div class="block">
-        <h2>{heading}</h2>
-            <div class="items">
-                {items?.map((faq) => (
-                    <details class="faq">
-                        <summary class="topLine">
-                            <h3 class="faqHeading">{faq?.faqHeading}</h3>
-                            <img class="faqIcon closedIcon" src="/images/FAQ-arrow-closed.png" alt="">
-                            <img class="faqIcon openIcon" src="/images/FAQ-arrow-open.png" alt="">
-                        </summary>
-                        <div class="faqText"><p>{faq?.faqText}</p></div>
-                    </details>
-                ))}
+  <div class="block">
+    <h2 data-tina-field={tinaField(Astro.props, 'heading')}>{heading}</h2>
+    <div class="items">
+      {items?.map((faq) => faq && (
+        <details class="faq">
+          <summary class="topLine">
+            <h3 class="faqHeading" data-tina-field={tinaField(faq, 'faqHeading')}>{faq.faqHeading}</h3>
+            <img class="faqIcon closedIcon" src="/images/FAQ-arrow-closed.png" alt="" />
+            <img class="faqIcon openIcon" src="/images/FAQ-arrow-open.png" alt="" />
+          </summary>
+          <div class="faqText" data-tina-field={tinaField(faq, 'faqText')}>
+            <p>{faq.faqText}</p>
             </div>
+        </details>
+      ))}
     </div>
+  </div>
 </div>
 
 <style>
@@ -49,11 +53,23 @@ h2{
     padding-bottom: 2%;
 }
 
+.items{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+}
+
 .faqs{
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
+}
+
+.faqText p {
+  white-space: pre-line;
 }
 
 .faq{

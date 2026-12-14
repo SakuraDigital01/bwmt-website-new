@@ -1,20 +1,27 @@
 ---
-import {client} from "../../tina/__generated__/client"
+export const prerender = true;
 
+import BaseLayout from '../layouts/baseLayout.astro'
+import { client } from '../../tina/__generated__/client';
+import TinaIsland from '@tinacms/astro/TinaIsland.astro';
+import { getPage } from '../lib/tina/data';
+import { islands } from '../lib/tina/islands';
+import PageBody from '../components/tina/PageBody.astro';
 
-import HeaderNav from "../components/tina/HeaderNav.astro";
-import HeroTwoColumn from "../components/tina/HeroTwoColumn.astro";
-import HeroOneColumn from "../components/tina/HeroOneColumn.astro";
-import ThreeColumnBlock from "../components/tina/ThreeColumnBlock.astro";
-import TwoColOneColBlock from "../components/tina/TwoColOneColBlock.astro";
-import ImageTextBlock from "../components/tina/ImageTextBlock.astro";
-import ContactFormBlock from "../components/tina/ContactFormBlock.astro";
-import FooterNav from "../components/tina/FooterNav.astro";
+export async function getStaticPaths() {
+  const { data } = await client.queries.pageConnection();
 
-const result = await client.queries.page ({ relativePath: "home.mdx"});
-const blocks = result.data.page.blocks;
+  return (data.pageConnection.edges ?? [])
+    .filter((edge) => edge?.node?._sys.relativePath !== 'home.mdx')
+    .map((edge) => ({
+      params: { slug: edge!.node!._sys.filename },
+    }));
+}
 
-const pageTitle = "Ben Warner Maths Tutoring"
+// const { slug } = Astro.params;
+const { data } = await getPage('home');
+const page = data.page;
+const pageTitle = "Maths tutor in Essex | Ben Warner Maths Tutoring"
 ---
 
 <html lang="en">
@@ -26,53 +33,18 @@ const pageTitle = "Ben Warner Maths Tutoring"
 		<meta name="generator" content={Astro.generator} />
 		<title>{pageTitle}</title>
 
-		      <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){ dataLayer.push(arguments); }
-      gtag('consent', 'default', {
-        ad_storage: 'denied',
-        ad_user_data: 'denied',
-        ad_personalization: 'denied',
-        analytics_storage: 'denied',
-        wait_for_update: 500
-      });
-    </script>
-
-    <script is:inline>
-      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-      })(window,document,'script','dataLayer','GTM-XXXXXXX');
-    </script>
 	</head>
 	<body>
-		<HeaderNav />
 
-			{blocks?.map((block) => {
-				if (!block) return null;
+    <BaseLayout title={pageTitle}>
 
-				switch (block.__typename) {
+		<TinaIsland name="page" wrapper={islands.page.wrapper} params={{ slug: 'home' }} primary>
+    <PageBody data={page} />
+    </TinaIsland>
 
-					case "PageBlocksHeroTwoColumn":
-						return <HeroTwoColumn {...block} />;
-					case "PageBlocksHeroOneColumn":
-						return <HeroOneColumn {...block} />;	
-					case "PageBlocksThreeColumnBlock":
-						return <ThreeColumnBlock {...block} />;
-					case "PageBlocksImageTextBlock":
-						return <ImageTextBlock {...block} />;
-					case "PageBlocksTwoColumnOneColumnBlock":
-						return <TwoColOneColBlock {...block} />;
-					case "PageBlocksContactFormBlock":
-						return <ContactFormBlock {...block} />;
-					default:
-						return null;
+    </BaseLayout>
 
-				}
-			})}
 
-		<FooterNav />
 	</body>
 </html>
 

@@ -3,10 +3,9 @@ export const prerender = true;
 
 import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
 import { client } from "../../../tina/__generated__/client";
-import HeaderNav from "../../components/tina/HeaderNav.astro";
-import FooterNav from "../../components/tina/FooterNav.astro";
 import { formatDate } from "../../utils/formatDate";
-import { BaseLayout } from "../../layouts/baseLayout.astro";
+import BaseLayout from "../../layouts/baseLayout.astro";
+import { getPost } from '../../lib/tina/data';
 
 export const getStaticPaths = (async ({ paginate }) => {
   const { data } = await client.queries.postConnection();
@@ -26,6 +25,8 @@ export const getStaticPaths = (async ({ paginate }) => {
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
+const { slug } = Astro.params;
+const { data } = await getPost(slug);
 const { page } = Astro.props;
 const pageTitle = "Blogs";
 const metaTitle = "Blogs | Ben Warner Maths Tutoring"
@@ -39,34 +40,15 @@ const metaDescription = "Maths blogs covering all areas of the spec from GCSE, A
     <link rel="icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
-    <title>{metaTitle || title}</title>
+    <title>{metaTitle || pageTitle}</title>
     <meta name="description" content={metaDescription} />
-    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
-
-    		      <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){ dataLayer.push(arguments); }
-      gtag('consent', 'default', {
-        ad_storage: 'denied',
-        ad_user_data: 'denied',
-        ad_personalization: 'denied',
-        analytics_storage: 'denied',
-        wait_for_update: 500
-      });
-    </script>
-
-    <script is:inline>
-      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-      })(window,document,'script','dataLayer','GTM-XXXXXXX');
-    </script>
+    {Astro.site && <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />}
   </head>
-  <body>
-    <HeaderNav />
 
-    <div class="container">
+  <body>
+    <BaseLayout>
+
+      <div class="container">
       <h1>Blogs</h1>
 
       <div class="blogCards">
@@ -115,8 +97,9 @@ const metaDescription = "Maths blogs covering all areas of the spec from GCSE, A
         </nav>
       )}
     </div>
-
-    <FooterNav />
+    
+    </BaseLayout>
+    
   </body>
 </html>
 

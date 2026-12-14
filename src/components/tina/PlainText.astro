@@ -1,8 +1,8 @@
 ---
 
-import { TinaMarkdown } from "tinacms/dist/rich-text";
-import type { TinaMarkdownContent } from "tinacms/dist/rich-text";
-
+import TinaMarkdown from '@tinacms/astro/TinaMarkdown.astro';
+import type { TinaMarkdownContent } from 'tinacms/dist/rich-text';
+import { tinaField } from '@tinacms/astro/tina-field';
 interface Props {
     heading: string | null;
     content: TinaMarkdownContent | TinaMarkdownContent[] | null;
@@ -13,8 +13,8 @@ const {heading, content} = Astro.props
 ---
 <div class="container">
     <div class="block">
-        <h1>{heading}</h1>
-        <div class="content"><TinaMarkdown content={content} /></div>
+        <h1 data-tina-field={tinaField(Astro.props, 'heading')}>{heading}</h1>
+        <div data-tina-field={tinaField(Astro.props, 'content')} class="content"><TinaMarkdown content={content} /></div>
     </div>
 </div>
 

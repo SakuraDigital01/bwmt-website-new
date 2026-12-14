@@ -1,6 +1,7 @@
 ---
-import { TinaMarkdown } from "tinacms/dist/rich-text";
-import type { TinaMarkdownContent } from "tinacms/dist/rich-text";
+import TinaMarkdown from '@tinacms/astro/TinaMarkdown.astro';
+import type { TinaMarkdownContent } from 'tinacms/dist/rich-text';
+import { tinaField } from '@tinacms/astro/tina-field';
 
 interface Props {
     heading: string | null;
@@ -16,14 +17,16 @@ const {heading, introduction, backgroundImage, frontImage}  = Astro.props;
 <div class="container">
     <div class="block">
     <div class="leftColumn">
-        <h1>{heading}</h1>
-        <div class="introText"><TinaMarkdown content={introduction} /></div>
-        <a href="/contact" class="ctaButton">Contact me</a>
-        <a href="/about" class="ctaButton">About me</a>
+        <h1 data-tina-field={tinaField(Astro.props, 'heading')}>{heading}</h1>
+        <div data-tina-field={tinaField(Astro.props, 'introduction')}class="introText"><TinaMarkdown content={introduction} /></div>
+        <div >
+            <a href="/contact" class="ctaButton">Contact me</a>
+            <a href="/about" class="ctaButton">About me</a>
+        </div>
     </div>
     <div class="rightColumn">
-        <img class="backgroundImage" alt="background image" src= {backgroundImage}>
-        <img class="frontImage" alt="front image" src= {frontImage}>
+        <img data-tina-field={tinaField(Astro.props, 'backgroundImage')} class="backgroundImage" alt="background image" src= {backgroundImage}>
+        <img data-tina-field={tinaField(Astro.props, 'frontImage')} class="frontImage" alt="front image" src= {frontImage}>
     </div>
 </div>
 </div>
