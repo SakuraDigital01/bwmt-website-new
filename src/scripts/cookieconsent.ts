@@ -3,16 +3,16 @@ import * as CookieConsent from 'vanilla-cookieconsent';
 
 declare global { interface Window { gtag: (...a: any[]) => void } }
 
-function syncConsent() {
-  const analytics = CookieConsent.acceptedCategory('analytics');
-  const marketing = CookieConsent.acceptedCategory('marketing');
-  window.gtag('consent', 'update', {
-    analytics_storage: analytics ? 'granted' : 'denied',
-    ad_storage: marketing ? 'granted' : 'denied',
-    ad_user_data: marketing ? 'granted' : 'denied',
-    ad_personalization: marketing ? 'granted' : 'denied',
-  });
-}
+// function syncConsent() {
+//   const analytics = CookieConsent.acceptedCategory('analytics');
+//   const marketing = CookieConsent.acceptedCategory('marketing');
+//   window.gtag('consent', 'update', {
+//     analytics_storage: analytics ? 'granted' : 'denied',
+//     ad_storage: marketing ? 'granted' : 'denied',
+//     ad_user_data: marketing ? 'granted' : 'denied',
+//     ad_personalization: marketing ? 'granted' : 'denied',
+//   });
+// }
 
 let gtmLoaded = false;
 
