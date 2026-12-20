@@ -42,14 +42,15 @@ const {heading, description, whiteBackground} = Astro.props
                         <label for="aLevel">A-Level</label>
                         <input type="radio" id="aLevel" value="A-Level" name="option">
                         <label for="advanced">Advanced</label>
-                        <input type="radio" id="advanced" value="Advances" name="option">
+                        <input type="radio" id="advanced" value="Advanced" name="option">
                     </div>
+                </div>
+                
                 <div class="forthLine">
                     <label for="message">Leave me a message about your child</label>
                     <div class="message">
-                        <input type="text-area" id="message" name="message" placeholder="They got a level 3 in their last mock exam">
+                        <textarea id="message" name="message" placeholder="They got a level 3 in their last mock exam...etc"></textarea>
                     </div>
-                </div>
                 </div>
                 <button type="submit" id="submitBtn">Submit</button>
                 <span id="statusMsg"></span>
@@ -80,13 +81,14 @@ const {heading, description, whiteBackground} = Astro.props
     font-size: 1rem;
     }
 
-    input[type="text-area"]{
+    textarea {
     box-sizing: border-box;
     width: 100%;
     padding: 2rem 0.75rem;
     border: 1px solid #ccc;
     border-radius: 4px;
     font-size: 1rem;
+    font-family: inherit;
     }
 
     input[type="email"]{
@@ -157,7 +159,7 @@ const {heading, description, whiteBackground} = Astro.props
     flex-direction: column;
     gap: 1.25rem;
     width: 80%;
-    padding: 8% 8%;
+    padding: 5% 8%;
     background-color: #fff;
     font-family: 'Inter', sans-serif;
 }
@@ -199,7 +201,7 @@ const {heading, description, whiteBackground} = Astro.props
     }
 
      .forthLine label{
-    gap: 0.4rem;
+    gap: 1rem;
     
     }
 
@@ -223,7 +225,15 @@ const {heading, description, whiteBackground} = Astro.props
     @media (max-width: 768px){
         .block{
             flex-direction: column;
-            height: 42rem;
+            height: 50rem;
+        }
+
+        .contactForm{
+            margin: 0% 5% 5%;
+        }
+
+        .leftColumn{
+            text-align: center;
         }
 
         .leftColumn h2{
@@ -235,14 +245,27 @@ const {heading, description, whiteBackground} = Astro.props
         }
 
         .rightColumn{
-            padding: 3%
+            padding: 3%;
         }
     }
 
     @media (max-width: 480px){
+        
+        .leftColumn{
+            padding: 0%;
+        }
+
+        .description{
+            padding: 0% 2%;
+        }
+
         .rightColumn{
             margin-bottom: 3%;
-            
+        }
+
+        .contactForm{
+            padding: 5% 7.5%;
+            margin: 0%
         }
     }
 

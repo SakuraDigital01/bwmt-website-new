@@ -105,8 +105,8 @@ const { frontImage, heading, description, links } = Astro.props;
     }
 
         .block{
-            flex-direction: column;
-            height: 69rem;
+            flex-direction: column-reverse;
+            height: 82rem;
         }
 
         .leftColumn{
@@ -119,10 +119,12 @@ const { frontImage, heading, description, links } = Astro.props;
 
         .frontImage{
             height: 90%;
+            width: 100%;
         }
 
         .rightColumn{
             margin: 0%;
+            padding: 2% 0% 0%;
         }
 
         .rightColumn h2{
@@ -131,6 +133,12 @@ const { frontImage, heading, description, links } = Astro.props;
 
         .rightColumn p{
             padding-left: 1.5%
+        }
+
+        .leftColumn {
+            margin: 0%;
+            padding: 0%;
+
         }
     }
 
@@ -149,7 +157,7 @@ const { frontImage, heading, description, links } = Astro.props;
         
         .frontImage{
             height: 50%;
-            width: auto;
+            /* width: auto; */
         }
 
         .rightColumn{
