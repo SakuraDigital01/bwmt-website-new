@@ -17,6 +17,9 @@ pnpm-debug.log*
 .env
 .env.production
 
+# Compiled files
+_compiled_tmp_*
+
 # macOS-specific files
 .DS_Store
 
